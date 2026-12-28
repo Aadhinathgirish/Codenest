@@ -2,10 +2,16 @@ from django.shortcuts import render
 from django.http import HttpResponse
 
 def home(request):
-    return HttpResponse("Welcome to CodeNest")
+    context = {
+        "page_title": "Home Page"
+    }
+    return render(request, "learning/home.html", context)
 
 def about(request):
-    return HttpResponse("Lets look into what our platform provide")
+    return render(request, "learning/about.html")
 
 def topics(request):
-    return HttpResponse("Topics Are:")
+    context = {"topics" :['DSA','PYTHON','OOPS','JAVA'],
+               "page_title" : "Topics"
+    }
+    return render(request, "learning/topics.html", context)
