@@ -3,14 +3,13 @@
 {% block title %}Topics Page{% endblock %}
 
 {% block content %}
-<h1>{{ page_title }}</h1>
+<h1>Topic</h1>
     <p>Topics Are Listed Below!</p>
     <ul>
         {% for topic in topics %}
         <li>
-            {{topic}}
+            {{ topic }} ({{ topic.lessons.count }})
         </li>
         {% endfor %}
     </ul>
-    <p>{{ nonexistent_thing }}</p>
 {% endblock %}
