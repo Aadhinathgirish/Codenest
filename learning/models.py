@@ -7,7 +7,7 @@ class Topic(models.Model):
     position = models.PositiveIntegerField()
 
     def __str__(self):
-        return self.name
+       return self.name
 
 class Lesson(models.Model):
     name = models.CharField(max_length=200)
