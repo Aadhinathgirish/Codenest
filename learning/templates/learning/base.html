@@ -9,6 +9,17 @@
     <a href="{% url 'about' %}">About Page</a>
     <a href="{% url 'topics' %}">Explore Topics</a>
     <a href="{% url 'home' %}">Home Page</a>
+
+    {% if user.is_authenticated %}
+    <span>Hello, {{ user.username }}</span>
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit">Logout</button>
+    </form>
+    {% else %}
+    <a href="{% url 'login' %}">Login</a>
+    {% endif %}
+
     </nav>
     {% block content %}
 
