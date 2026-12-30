@@ -26,14 +26,14 @@ class Lesson(models.Model):
         return self.name
 
 class Progress(models.Model):
-    user_at = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE,related_name = "user_progress")
-    lesson_at = models.ForeignKey(Lesson,on_delete=models.SET_NULL, null = True ,related_name='lesson_completed')
+    user = models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE,related_name = "user_progress")
+    lesson= models.ForeignKey(Lesson,on_delete=models.SET_NULL, null = True ,related_name='lesson_completed')
     completed_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
         constraints =[
             models.UniqueConstraint(
-                fields=['user_at','lesson_at'],
+                fields=['user','lesson'],
                 name = 'user_lesson',
             )
         ]
