@@ -8,7 +8,7 @@
     <ul>
         {% for topic in topics %}
         <li>
-            {{ topic }} ({{ topic.lessons.count }})
+            <a href="{% url 'topic_details' topic.slug %}">{{ topic }}({{ topic.lessons.count }})</a>
         </li>
         {% endfor %}
     </ul>

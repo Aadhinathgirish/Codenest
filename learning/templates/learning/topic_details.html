@@ -1,0 +1,25 @@
+{% extends 'learning/base.html' %}
+
+{% block title %}Lessons{% endblock %}
+
+{% block content %}
+<h1>{{ topic }}</h1>
+<div class = "topic-content">
+    {{ topic.description|linebreaks}}
+</div>
+<p>------------------------------------------------------------------------------------------</p>
+<p>LESSONS ARE :</p>
+
+{% for lesson in lessons %}
+<li>
+    {{lesson.position}} -- > {{lesson}}
+    <p>PREREQUISITES NEEDED ARE: </p>
+    {% for pre in lesson.prerequisites.all %}
+        <ol>{{ pre }}</ol>
+    {% empty %}
+        <p> No Prerequisites needed</p>
+    {% endfor %}
+</li>
+{% endfor %}
+
+{% endblock %}
