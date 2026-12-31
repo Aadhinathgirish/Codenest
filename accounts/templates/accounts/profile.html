@@ -1,0 +1,12 @@
+{% extends "learning/base.html" %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<h1>PROFILE</h1>
+<p>{{ user.username }}</p>
+<p>{{ user.email }}</p>
+<p>{{ user.date_joined }}</p>
+<p> Completed Lessons = {{ completed }}</p>
+
+{% endblock %}

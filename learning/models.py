@@ -39,4 +39,4 @@ class Progress(models.Model):
         ]
 
     def __str__(self):
-        return f"{self.user_at} - {self.lesson_at} ({self.completed_at})"
+        return f"{self.user} - {self.lesson} ({self.completed_at})"

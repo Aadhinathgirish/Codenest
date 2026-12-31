@@ -13,6 +13,7 @@
     {% if user.is_authenticated %}
     <span>Hello, {{ user.username }}</span>
     <form method="post" action="{% url 'logout' %}">
+        <a href = "{% url 'profile' %}">Profile</a>
         {% csrf_token %}
         <button type="submit">Logout</button>
     </form>
