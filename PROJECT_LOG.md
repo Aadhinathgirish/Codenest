@@ -68,3 +68,32 @@ reverse relations, many-to-many, custom user model, admin
 
 ### Next
 Phase 3: authentication. Signup, login, logout, sessions and cookies.
+
+
+
+
+## Session 3: Phase 3 (auth) complete
+
+### What we built
+- Django built-in login/logout under /accounts/ with our own templates
+- Own signup view and SignUpForm (extends UserCreationForm, custom User model)
+- Protected profile page using @login_required; shows username, email, date joined, completed lesson count
+- Nav changes depending on whether the user is logged in; logout is a POST form
+
+### Decisions and why
+- Use Django's auth for login logic (security code); write our own pages and signup
+- Logout is POST with CSRF token (a GET must never change state)
+- Password reset postponed (needs email sending; not needed yet)
+- Added a styling phase 4.5 after Phase 4
+
+### Concepts learned
+stateless HTTP, cookie vs session ID vs session, CSRF, GET vs POST, forms and is_valid,
+Post/Redirect/Get, password hashing, login_required, next parameter, IDOR
+
+### Weak spots (revisit)
+- Tracing code line by line instead of answering from memory
+- Reporting real output, not just "done"
+- Slug purpose (still unanswered)
+
+### Next
+Phase 4: topic roadmap page (/topics/<slug>/), lesson page, mark-as-complete.
