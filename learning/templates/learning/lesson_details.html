@@ -1,0 +1,14 @@
+{% extends 'learning/base.html' %}
+
+{% block title %}{{ lesson }}{% endblock %}
+
+{% block content %}
+<h1>{{ lesson }}</h1>
+<div class = "topic-content">
+    {{ lesson.content|linebreaks}}
+</div>
+<p>------------------------------------------------------------------------------------------</p>
+<a href="{% url 'topic_details' topic_slug=lesson.topic.slug %}" class="btn btn-secondary">
+  Back to {{ lesson.topic.name }}
+</a>
+{% endblock %}

@@ -15,7 +15,11 @@ def topics(request):
     context ={"topics": topic}
     return render(request, "learning/topics.html", context)
 
-def topic_details(request,slug):
-    topic = get_object_or_404(Topic,slug=slug)
+def topic_details(request,topic_slug):
+    topic = get_object_or_404(Topic,slug=topic_slug)
     lessons = topic.lessons.all()
     return render(request, 'learning/topic_details.html', {"topic":topic, "lessons": lessons})
+
+def lesson_details(request,topic_slug,lesson_slug):
+    lesson = get_object_or_404(Lesson,topic__slug=topic_slug,lesson_slug=lesson_slug)
+    return render(request,'learning/lesson_details.html',{'lesson':lesson})

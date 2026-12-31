@@ -17,7 +17,7 @@ class Lesson(models.Model):
     name = models.CharField(max_length=200)
     content = models.TextField()
     position = models.PositiveIntegerField()
-    slug = models.SlugField(unique=True)
+    lesson_slug = models.SlugField(unique=True)
     topic = models.ForeignKey(Topic,on_delete=models.CASCADE,related_name="lessons")
     prerequisites = models.ManyToManyField("self",symmetrical=False,blank=True,related_name="unlocks")
 

@@ -12,7 +12,7 @@
 
 {% for lesson in lessons %}
 <li>
-    {{lesson.position}} -- > {{lesson}}
+    <a href="{% url 'lesson_details' topic_slug=topic.slug lesson_slug=lesson.lesson_slug %}">{{lesson.position}} -- > {{lesson}}</a>
     <p>PREREQUISITES NEEDED ARE: </p>
     {% for pre in lesson.prerequisites.all %}
         <ol>{{ pre }}</ol>
