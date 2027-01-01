@@ -1,13 +1,22 @@
 {% extends 'learning/base.html' %}
 
 {% block title %}{{ lesson }}{% endblock %}
-
+<hr>
 {% block content %}
 <h1>{{ lesson }}</h1>
 <div class = "topic-content">
     {{ lesson.content|linebreaks}}
 </div>
-<p>------------------------------------------------------------------------------------------</p>
+<hr>
+{% if completed %}
+    <p>Completed ✓</p>
+{% else %}
+    <form method="post"
+          action="{% url 'lesson_complete' topic_slug=lesson.topic.slug lesson_slug=lesson.lesson_slug %}">
+        {% csrf_token %}
+        <button type="submit">Mark as completed</button>
+    </form>
+{% endif %}
 <a href="{% url 'topic_details' topic_slug=lesson.topic.slug %}" class="btn btn-secondary">
   Back to {{ lesson.topic.name }}
 </a>
