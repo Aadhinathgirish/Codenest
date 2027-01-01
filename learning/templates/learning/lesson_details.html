@@ -12,7 +12,7 @@
     <p>Completed ✓</p>
 {% else %}
     <form method="post"
-          action="{% url 'lesson_complete' topic_slug=lesson.topic.slug lesson_slug=lesson.lesson_slug %}">
+          action="{% url 'lesson_complete' topic_slug=lesson.topic.slug lesson_slug=lesson.slug %}">
         {% csrf_token %}
         <button type="submit">Mark as completed</button>
     </form>

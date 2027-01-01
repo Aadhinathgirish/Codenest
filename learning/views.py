@@ -34,7 +34,7 @@ def topic_details(request,topic_slug):
         return render(request, 'learning/topic_details.html', {"topic":topic, "lessons": lessons})
 @login_required
 def lesson_details(request,topic_slug,lesson_slug):
-    lesson = get_object_or_404(Lesson,topic__slug=topic_slug,lesson_slug=lesson_slug)
+    lesson = get_object_or_404(Lesson,topic__slug=topic_slug,slug=lesson_slug)
     completed = False
     if request.user.is_authenticated:
         completed = Progress.objects.filter(user=request.user,lesson=lesson).exists()
@@ -43,6 +43,6 @@ def lesson_details(request,topic_slug,lesson_slug):
 @login_required
 @require_POST
 def lesson_complete(request,topic_slug,lesson_slug):
-    lesson = get_object_or_404(Lesson,topic__slug = topic_slug,lesson_slug=lesson_slug)
+    lesson = get_object_or_404(Lesson,topic__slug = topic_slug,slug=lesson_slug)
     Progress.objects.get_or_create(user=request.user,lesson=lesson)
     return redirect("lesson_details",topic_slug=topic_slug,lesson_slug=lesson_slug)

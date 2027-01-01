@@ -17,12 +17,18 @@ class Lesson(models.Model):
     name = models.CharField(max_length=200)
     content = models.TextField()
     position = models.PositiveIntegerField()
-    lesson_slug = models.SlugField(unique=True)
+    slug = models.SlugField()
     topic = models.ForeignKey(Topic,on_delete=models.CASCADE,related_name="lessons")
     prerequisites = models.ManyToManyField("self",symmetrical=False,blank=True,related_name="unlocks")
 
     class Meta:
         ordering = ["topic__position","position"]
+        constraints = [
+            models.UniqueConstraint(
+                fields=['slug','topic'],
+                name='lesson_slug'
+            )
+        ]
     def __str__(self):
         return self.name
 
