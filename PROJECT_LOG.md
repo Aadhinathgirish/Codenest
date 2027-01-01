@@ -97,3 +97,31 @@ Post/Redirect/Get, password hashing, login_required, next parameter, IDOR
 
 ### Next
 Phase 4: topic roadmap page (/topics/<slug>/), lesson page, mark-as-complete.
+
+
+
+
+## Session 4: Phase 4 (core pages), nearly complete
+
+### What we built
+- Topic roadmap page /topics/<slug>/ and lesson page /topics/<slug>/<lesson-slug>/
+- Lesson page requires login (product decision)
+- Mark-as-complete: POST-only, login_required, get_or_create (idempotent)
+- Roadmap shows completed lessons and progress percent, computed with one query
+
+### Decisions and why
+- Slugs in URLs, not ids (readable, stable, not guessable)
+- Progress percent is calculated, never stored
+- Lesson slug unique per topic, not globally
+
+### Concepts learned
+path converters, get_object_or_404, reverse relations in URLs, require_POST, get_or_create,
+idempotency, N+1 queries, calculate-don't-store, division by zero
+
+### Weak spots (revisit)
+- Every code path must define every variable (two crashes from this pattern)
+- Missing template variables fail silently; check context keys by eye
+- Constraints: unique scope matters (per topic, not global)
+
+### Next
+Fix the three bugs above, Phase 4 quiz, then Phase 4.5 (CSS and static files), then Phase 5.
