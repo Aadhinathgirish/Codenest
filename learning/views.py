@@ -19,8 +19,19 @@ def topics(request):
 def topic_details(request,topic_slug):
     topic = get_object_or_404(Topic,slug=topic_slug)
     lessons = topic.lessons.all()
-    return render(request, 'learning/topic_details.html', {"topic":topic, "lessons": lessons})
-
+    if request.user.is_authenticated:
+        completed_id = set(
+            Progress.objects.filter(
+                user=request.user,
+                lesson__topic = topic
+            ).values_list("lesson_id",flat=True)
+        )
+        done = len(completed_id)
+        total =lessons.count()
+        percent = round(done / total * 100) if total > 0 else 0
+        return render(request, 'learning/topic_details.html', {"topic":topic, "lessons": lessons, "percent":percent, "done":done, "total":total})
+    else:
+        return render(request, 'learning/topic_details.html', {"topic":topic, "lessons": lessons})
 @login_required
 def lesson_details(request,topic_slug,lesson_slug):
     lesson = get_object_or_404(Lesson,topic__slug=topic_slug,lesson_slug=lesson_slug)

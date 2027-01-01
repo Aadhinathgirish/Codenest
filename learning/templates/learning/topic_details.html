@@ -7,7 +7,11 @@
 <div class = "topic-content">
     {{ topic.description|linebreaks}}
 </div>
-<p>------------------------------------------------------------------------------------------</p>
+<hr>
+{% if request.user.is_authenticated %}
+    <p>LESSONS COMPLETED:</p>
+    <p>{{ percent }}% --------------- {{ done }}/{{ total }}</p>
+{% endif %}
 <p>LESSONS ARE :</p>
 
 {% for lesson in lessons %}
